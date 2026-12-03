@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Livres disponibles{% endblock %}
+
+{% block content %}
+<h1>Livres disponibles</h1>
+<ul>
+    {% for livre in livres %}
+        <li>
+            <a href="{% url 'detail_livre' livre.id %}">{{ livre.titre }}</a>
+            par {{ livre.auteur }}
+        </li>
+    {% empty %}
+        <li>Aucun livre disponible.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
